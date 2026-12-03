@@ -16,5 +16,4 @@ COPY --from=build /app/target/*.jar app.jar
 
 EXPOSE 8080
 
-ENTRYPOINT ["java", "-jar", "app.jar"]
-ENTRYPOINT ["sh", "-c", "for v in DB_URL DB_USERNAME DB_PASSWORD JWT_SECRET; do if [ -n \"$(printenv \"$v\")\" ]; then echo \"$v is PRESENT\"; else echo \"$v is MISSING\"; fi; done; exec java -jar app.jar"]
+ENTRYPOINT ["sh", "-c", "echo DB_URL_LENGTH=${#DB_URL}; case \"$DB_URL\" in jdbc:postgresql://*) echo DB_URL_FORMAT=CORRECT ;; *) echo DB_URL_FORMAT=INCORRECT ;; esac; exec java -jar app.jar"]
