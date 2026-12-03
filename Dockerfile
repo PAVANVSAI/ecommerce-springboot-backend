@@ -13,7 +13,8 @@ FROM eclipse-temurin:17-jre
 WORKDIR /app
 
 COPY --from=build /app/target/*.jar app.jar
+RUN jar tf app.jar | grep -E 'BOOT-INF/classes/application.properties|BOOT-INF/lib/postgresql-'
 
 EXPOSE 8080
 
-ENTRYPOINT ["sh", "-c", "echo DB_URL_LENGTH=${#DB_URL}; case \"$DB_URL\" in jdbc:postgresql://*) echo DB_URL_FORMAT=CORRECT ;; *) echo DB_URL_FORMAT=INCORRECT ;; esac; exec java -jar app.jar"]
+ENTRYPOINT ["java", "-jar", "app.jar"]
