@@ -17,3 +17,4 @@ COPY --from=build /app/target/*.jar app.jar
 EXPOSE 8080
 
 ENTRYPOINT ["java", "-jar", "app.jar"]
+ENTRYPOINT ["sh", "-c", "for v in DB_URL DB_USERNAME DB_PASSWORD JWT_SECRET; do if [ -n \"$(printenv \"$v\")\" ]; then echo \"$v is PRESENT\"; else echo \"$v is MISSING\"; fi; done; exec java -jar app.jar"]
