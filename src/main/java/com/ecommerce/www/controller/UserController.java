@@ -22,6 +22,7 @@ public class UserController {
 	public UserController(UserService userService) {
 		this.userService=userService;
 	}
+	
 	@GetMapping("/{id}")
 	public ResponseEntity <User> getUserById(@PathVariable Long id) {
 		User user=userService.getUserById(id);
@@ -35,8 +36,11 @@ public class UserController {
 	
 	@PostMapping("/register")
 	public ResponseEntity<User> createUser(@RequestBody User user) {
-		User createdUser=userService.createUser(user);
-		return new ResponseEntity<> (createdUser,HttpStatus.CREATED);
+
+    	System.out.println("========== REGISTRATION CONTROLLER REACHED ==========");
+
+    	User createdUser = userService.createUser(user);
+    	return new ResponseEntity<>(createdUser, HttpStatus.CREATED);
 	}
 	@PostMapping("/login")
 	public ResponseEntity<String> login(@RequestBody LoginRequest loginRequest) {

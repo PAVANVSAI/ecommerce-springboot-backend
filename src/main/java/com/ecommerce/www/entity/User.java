@@ -1,8 +1,8 @@
 package com.ecommerce.www.entity;
 
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 
-
+import org.hibernate.annotations.CreationTimestamp;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -19,7 +19,9 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "user_id", nullable = false)
     private Long userId;
-
+    @CreationTimestamp
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private LocalDateTime createdAt;
     @Column(nullable = false)
     private String name;
 
@@ -34,10 +36,8 @@ public class User {
     private String phone;
 
     @Column(name = "is_active", nullable = false)
-    private Boolean isActive;
+    private Boolean isActive = true;
 
-    @Column(name = "created_at")
-    private OffsetDateTime createdAt;
 
     @Column(nullable = false)
     private String role = "USER";
@@ -98,11 +98,11 @@ public class User {
     }
 
 
-    public OffsetDateTime getCreatedAt() {
+    public LocalDateTime getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(OffsetDateTime createdAt) {
+    public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
     }
 
