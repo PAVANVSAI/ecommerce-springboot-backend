@@ -99,7 +99,7 @@ public class SecurityConfig {
 
         configuration.setAllowedOrigins(List.of(
             "http://localhost:5173",
-            "https://ecommerce-frontend-54ln.onrender.com"
+            "https://ecommerce-frontend-2v1.pages.dev"
         ));
 
         configuration.setAllowedMethods(
